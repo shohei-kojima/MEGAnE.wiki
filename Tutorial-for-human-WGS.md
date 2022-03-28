@@ -5,8 +5,11 @@ Here, we will analyze two human WGS from the 1000GP for test. We will use Singul
 Please follow [this official instruction](https://sylabs.io/guides/3.0/user-guide/installation.html) to install Singularity 3.  
 
 ### Install MEGAnE
+See the [Installation page](https://github.com/shohei-kojima/MEGAnE/wiki/Installation) for more details.
 ```
-sudo singularity build MEGAnE.sif docker://shoheikojima/megane
+sudo singularity build MEGAnE.sif docker://shoheikojima/megane:tagname
+# or
+singularity build --fakeroot MEGAnE.sif docker://shoheikojima/megane:tagname
 ```
 
 ### Download test files
