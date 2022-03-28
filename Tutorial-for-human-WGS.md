@@ -1,5 +1,5 @@
 ### About this page
-Here, we will analyze two human WGS from the 1000GP for test. We will use Singularity 3 to use MEGAnE for tutorial, but MEGAnE also works on Docker.  
+Here, we will analyze two human WGS from the 1000GP as a test. We will use Singularity 3 to use MEGAnE in this tutorial, but MEGAnE also works on Docker.  
 
 ### Install Singularity 3
 Please follow [this official instruction](https://sylabs.io/guides/3.0/user-guide/installation.html) to install Singularity 3.  
@@ -13,7 +13,7 @@ singularity build --fakeroot MEGAnE.sif docker://shoheikojima/megane:tagname
 ```
 
 ### Download test files
-Here, we are going to use two 30x WGS, NA12878 and NA18999, for test. The CRAM files that are available from the 1000GP are position-sorted, so these can be directly analyzed by MEGAnE. We will download the reference genome (GRCh38DH) for the CRAM file as well.  
+We are going to use two 30x WGS, NA12878 and NA18999, for test. The CRAM files that are available from the 1000GP are position-sorted, so these can be directly analyzed by MEGAnE. We will download the reference genome (GRCh38DH) for the CRAM file as well.  
 ```
 wget ftp://ftp.sra.ebi.ac.uk/vol1/run/ERR323/ERR3239334/NA12878.final.cram
 wget ftp://ftp.sra.ebi.ac.uk/vol1/run/ERR323/ERR3239577/NA18999.final.cram
