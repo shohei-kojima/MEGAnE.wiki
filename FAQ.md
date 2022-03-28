@@ -1,8 +1,8 @@
-### Is this a MPI program? Or do I need to set OMP_NUM_THREADS variable?
+### Is this an MPI program? Or do I need to set OMP_NUM_THREADS variable?
 MEGAnE use MPI/OpenMP for threading through Python numpy module, however, it is controlled by MEGAnE. Therefore, you do NOT need to set up the 'OMP_NUM_THREADS' variable.  
 
 ### How many threads should I use?
-In general, 2 to 4 threads is the good range for step 1 (iscovery and genotyping of MEVs). While our program has steps with threading/multiprocessing, it also has steps using only a single-thread. Therefore, the execution time does not decrease in a linear manner when you increase the number of cores used.  
+In general, 2 to 4 threads is a good range for step 1 (discovery and genotyping of MEVs). While the program has steps with threading/multiprocessing, it also has steps limited to a single-thread. Therefore, the execution time does not decrease in a linear manner when you increase the number of cores used.  
 
 ### How much RAM does this require?
 In step 0 (preparation of MEGAnE k-mer set), it requires `16 * (genome length) GB` of RAM. In the case of human genome (3Gb), it requires ~50GB RAM.  
