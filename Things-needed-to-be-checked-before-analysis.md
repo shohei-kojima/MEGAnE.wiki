@@ -15,3 +15,5 @@ Depth of WGS is critical factor for accurate MEV calling. MEGAnE is optimized fo
 ### Read length
 Read length of WGS is also critical for accurate MEV calling. MEGAnE is optimized for 150bp paired-end WGS by default. We do not recommend to analyze WGS with less than 100bp reads.  
 
+### Joint calling of WGS sequenced by different platforms/options
+The discovery of MEVs depends on sequencing platform (e.g. read depth, read length, mapping software, etc). We do NOT recommend to make a joint callset from samples sequenced by different platforms, since some MEVs may be genetyped incorrectly across samples. If you make such joint callset, we strongly recommend to do intense QC after joint calling.
