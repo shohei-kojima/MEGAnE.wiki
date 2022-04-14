@@ -37,7 +37,7 @@ singularity exec MEGAnE.sif call_genotype \
 -p 4
 ```
   
-If your sample does not have sex chromosome (e.g. environmental sex determination), please specify the `-no_sex_chr` option. This option treats all chromosomes as autosomes.  
+If your sample does not have sex chromosome (e.g. environmental sex determination), please specify the `-no_sex_chr` option. This option treats all chromosomes as autosomes (only available from v1.0.1.beta).  
 ```
 # Run with a custom repeat library and annotation
 # specify sex chromosomes as well
