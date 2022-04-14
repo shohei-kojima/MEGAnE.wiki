@@ -50,7 +50,6 @@ singularity exec ${sif} call_genotype_38 \
 ## Step 2. Joint calling
 - After the analysis of multiple BAM/CRAM files, you can make a joint call.  
 - This will take several hours when merging 1000s samples.  
-- MEGAnE supports joint calling from massive WGS (e.g. 10s of thousands). For more details, please see the [Wiki](https://github.com/shohei-kojima/MEGAnE/wiki) page.  
 - The discovery of MEVs depends on sequencing platform (e.g. read depth, read length, mapping software, etc). We do NOT recommend making a joint callset that includes WGS datasets sequenced by different platforms, since some MEVs may be genotyped incorrectly across samples. If you choose to make such joint callset, we strongly recommend intense QC after joint calling.  
   
 ```
@@ -73,6 +72,21 @@ singularity exec ${sif} joint_calling_hs \
 -fa /path/to/reference_human_genome.fa \
 -cohort_name test
 ```
+  
+- MEGAnE supports joint calling from massive WGS (e.g. more than 10,000 WGS).  
+- In our computational environment, joint calling of 10,000 WGS is not a problem, but when merging more than that number, it may require massive memory space (> 50GB). In such case, we recommend `-chr` option. This option only merges a specified chromosome, so it does not require a large memory. User need to run for all chromosomes (i.e. chr1 to chr22, chrX, chrY).  
+
+```
+# merge non-reference ME insertions on chr1
+singularity exec ${sif} joint_calling_hs \
+-merge_mei \
+-f dirlist.txt \
+-fa /path/to/reference_human_genome.fa \
+-chr chr1 \
+-cohort_name test
+```
+
+
   
 ## (Optional) Step 3. Make a joint call for haplotype phasing
 - The step 2 above will generate two VCF files. This step merges the two files generated in the step 2.  
