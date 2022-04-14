@@ -74,7 +74,7 @@ singularity exec ${sif} joint_calling_hs \
 ```
   
 - MEGAnE supports joint calling from massive WGS (e.g. more than 10,000 WGS).  
-- In our computational environment, joint calling of 10,000 WGS is not a problem, but when merging more than that number, it may require massive memory space (> 50GB). In such case, we recommend `-chr` option. This option only merges a specified chromosome, so it does not require a large memory. User need to run for all chromosomes (i.e. chr1 to chr22, chrX, chrY).  
+- In our computational environment, joint calling of 10,000 WGS is not a problem, but when merging more than that number, it may require massive memory space (> 50GB). In such case, we recommend `-chr` option. This option only merges a specified chromosome, so it does not require a large memory. User need to run for all chromosomes (i.e. chr1 to chr22, chrX, chrY). Please also see ["Options for MEGAnE step 2"](https://github.com/shohei-kojima/MEGAnE/wiki/Options-for-MEGAnE-step-2) page as well.  
 
 ```
 # merge non-reference ME insertions on chr1
