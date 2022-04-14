@@ -1,6 +1,6 @@
 # Usage for human WGS (GRCh37 and GRCh38-related genomes)
 
-### Step 0. Prepare MEGAnE k-mer file
+## Step 0. Prepare MEGAnE k-mer file
 - Before analyzing your BAM/CRAM files, you need to make MEGAnE k-mer files from your human reference genome (e.g. GRCh38DH, hs37d5, etc).  
 - Usually, this takes ~10 min and requires ~50GB RAM.  
   
@@ -13,7 +13,7 @@ singularity exec ${sif} build_kmerset \
 -outdir megane_kmer_set
 ```
   
-### Step 1. Call and genotype polymorphic MEs
+## Step 1. Call and genotype polymorphic MEs
 - MEGAnE can analyze both BAM and CRAM format.  
 - MEGAnE supports BAM/CRAM mapping to both GRCh37- and GRCh38-related genomes.  
 - One 30x human WGS takes ~1 hour using 4 threads.  
@@ -21,7 +21,7 @@ singularity exec ${sif} build_kmerset \
 - **You may want to use further options (e.g. `-low_dep` option and `-skip_unmapped` option). Please also read ["Things needed to be checked before analysis"](https://github.com/shohei-kojima/MEGAnE/wiki/Things-needed-to-be-checked-before-analysis) page and ["Options for MEGAnE step 2"](https://github.com/shohei-kojima/MEGAnE/wiki/Options-for-MEGAnE-step-2) page for details.  
   
 
-## In the case of BAM/CRAM file mapping to GRCh37-related genome
+### In the case of BAM/CRAM file mapping to GRCh37-related genome
 - Please use the `call_genotype_37` command.  
 ```
 sif=/path/to/MEGAnE.sif
@@ -35,7 +35,7 @@ singularity exec ${sif} call_genotype_37 \
 -p 4
 ```
 
-## In the case of BAM/CRAM file mapping to GRCh38-related genome
+### In the case of BAM/CRAM file mapping to GRCh38-related genome
 - Please use the `call_genotype_38` command.  
 ```
 singularity exec ${sif} call_genotype_38 \
@@ -47,7 +47,7 @@ singularity exec ${sif} call_genotype_38 \
 -p 4
 ```
   
-### Step 2. Joint calling
+## Step 2. Joint calling
 - After the analysis of multiple BAM/CRAM files, you can make a joint call.  
 - This will take several hours when merging 1000s samples.  
 - MEGAnE supports joint calling from massive WGS (e.g. 10s of thousands). For more details, please see the [Wiki](https://github.com/shohei-kojima/MEGAnE/wiki) page.  
@@ -74,7 +74,7 @@ singularity exec ${sif} joint_calling_hs \
 -cohort_name test
 ```
   
-### (Optional) Step 3. Make a joint call for haplotype phasing
+## (Optional) Step 3. Make a joint call for haplotype phasing
 - The step 2 above will generate two VCF files. This step merges the two files generated in the step 2.  
 - When merging the two VCF files, MEGAnE removes multi-allelic variants.  
 - This is particularly useful when you will do haplotype phasing using MEGAnE's results.  
