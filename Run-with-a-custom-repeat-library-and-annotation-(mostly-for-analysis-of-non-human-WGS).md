@@ -73,7 +73,7 @@ singularity exec MEGAnE.sif call_genotype \
 - In this step, users need to specify the repeat library with the `-rep` flag. The repeat library to be specified here must be the same as one specified in the step 1.  
 - The discovery of MEVs depends on sequencing platform (e.g. read depth, read length, mapping software, etc). We do NOT recommend making a joint callset that includes WGS datasets sequenced by different platforms, since some MEVs may be genotyped incorrectly across samples. If you choose to make such joint callset, we strongly recommend intense QC after joint calling.  
 - If the sex chromosomes of your sample are NOT the same as human (X, chrX, Y, chrY), please specify them with the `-female_sex_chr` and `-male_sex_chr` flag. Please see the Options for step 2 page as well.  
-- If your samples do not have sex chromosome, please specify the `-no_sex_chr` option.  
+- If your samples do not have sex chromosome, please specify the `-no_sex_chr` option (available from v1.0.1.beta).  
 ```
 sif=/path/to/MEGAnE.sif
 
