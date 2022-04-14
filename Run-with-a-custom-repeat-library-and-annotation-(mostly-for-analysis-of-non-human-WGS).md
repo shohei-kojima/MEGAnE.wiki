@@ -70,7 +70,8 @@ singularity exec MEGAnE.sif call_genotype \
 ```
 
 # Step 2
-In this step, users need to specify the repeat library with the `-rep` flag. The repeat library to be specified here must be the same as one specified in the step 0.
+In this step, users need to specify the repeat library with the `-rep` flag. The repeat library to be specified here must be the same as one specified in the step 0.  
+The discovery of MEVs depends on sequencing platform (e.g. read depth, read length, mapping software, etc). We do NOT recommend making a joint callset that includes WGS datasets sequenced by different platforms, since some MEVs may be genotyped incorrectly across samples. If you choose to make such joint callset, we strongly recommend intense QC after joint calling.  
 ```
 sif=/path/to/MEGAnE.sif
 
