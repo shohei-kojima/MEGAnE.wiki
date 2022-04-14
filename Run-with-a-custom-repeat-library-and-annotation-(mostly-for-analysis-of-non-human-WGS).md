@@ -1,6 +1,6 @@
 # Step 0
 Step 0 is the same as human WGS.  
-In the example below, `./megane_kmer_set/reference_non_human_genome.fa.mk` will be generated.  
+In the example below, `./megane_kmer_set/reference_non_human_genome.fa.mk` will be generated. In the case of human genoem (~3 billion bases), this step takes ~10 min and requires ~50GB RAM.  
 ```
 sif=/path/to/MEGAnE.sif
 
@@ -12,6 +12,7 @@ singularity exec ${sif} build_kmerset \
 # Step 1
 When you run with a custom repeat library and annotation, please use the `call_genotype` command.  
 Preparation of the necessary files are written in `Prepare a custom repeat library and annotation` page of this wiki.  
+**Analysis for non-human may require further options (e.g. `-skip_unmapped` option). Please also read ["Things needed to be checked before analysis"](https://github.com/shohei-kojima/MEGAnE/wiki/Things-needed-to-be-checked-before-analysis) page for details.**
 
 ```
 # Run with a custom repeat library and annotation
