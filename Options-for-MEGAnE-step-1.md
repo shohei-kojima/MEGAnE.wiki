@@ -85,6 +85,9 @@ Please specify name(s) of sex chromosome(s) which are deploid in female. When sp
 ### -male_sex_chr [default = 'chrY,Y']
 Please specify name(s) of sex chromosome(s) which are specific to male. When specifying 2 or more names, please use comma as a delimiter. Chromosomes matching the specified name(s) will be treated as sex chromosome(s) which are absent in female but haploid in male.  
 
+### -no_sex_chr
+Please specify if your sample does not contain sex chromosome (e.g. environmental sex determination). If this is specified, all chromosomes will be treated as autosomes.  
+
 ### -only_ins
 Specify if you only want to analyze MEIs. This simply skips the ME absence search step and genotyping of ME absences.  
 
