@@ -1,3 +1,15 @@
+# Step 0
+Step 0 is the same as human WGS.  
+In the example below, `./megane_kmer_set/reference_non_human_genome.fa.mk` will be generated.  
+```
+sif=/path/to/MEGAnE.sif
+
+singularity exec ${sif} build_kmerset \
+-fa /path/to/reference_non_human_genome.fa \
+-outdir megane_kmer_set
+```
+  
+# Step 1
 When you run with a custom repeat library and annotation, please use the `call_genotype` command.  
 Preparation of the necessary files are written in `Prepare a custom repeat library and annotation` page of this wiki.  
 
@@ -54,4 +66,29 @@ singularity exec MEGAnE.sif call_genotype \
 -sample_name any_name \
 -no_sex_chr \
 -p 4
+```
+
+# Step 2
+In this step, users need to specify the repeat library with the `-rep` flag. The repeat library to be specified here must be the same as one specified in the step 0.
+```
+sif=/path/to/MEGAnE.sif
+
+# first, list up samples (output directories from Step 1) you are going to merge
+ls -d /path/to/[all_output_directories] > dirlist.txt
+
+# merge non-reference ME insertions
+singularity exec ${sif} joint_calling_hs \
+-merge_mei \
+-f dirlist.txt \
+-fa /path/to/reference_human_genome.fa \
+-rep /path/to/Dfam_custom.rep \
+-cohort_name test
+
+# merge reference ME polymorphisms
+singularity exec ${sif} joint_calling_hs \
+-merge_absent_me \
+-f dirlist.txt \
+-fa /path/to/reference_human_genome.fa \
+-rep /path/to/Dfam_custom.rep \
+-cohort_name test
 ```
