@@ -40,13 +40,13 @@ make
 Prerequisites
 - Python 3.7
 - BLAST 2.8 or BLAST 2.9
-- bedtools v2.26.0 or later
+- bedtools v2.26.0 to v2.28.0 (v2.30.0 is not compatible) 
 - samtools 1.14
 
 Prerequisite Python modules
 - biopython 1.74 or later
 - pysam 0.15.2 or later
-- pybedtools 0.8.0 (0.9.0 is not compatible now)
+- pybedtools 0.8.0
 - matplotlib 3.1.1 or later
 - numpy 1.17.2 or later
 - scipy 1.3.1 or later
