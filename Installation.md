@@ -59,8 +59,7 @@ tar zxf ncbi-blast-2.9.0+-x64-linux.tar.gz
 export PATH=/path/to/ncbi-blast-2.9.0+/bin:$PATH  # can be written in '.bashrc'
 
 # download bedtools
-wget https://github.com/arq5x/bedtools2/releases/download/v2.30.0/bedtools.static.binary
-mv bedtools.static.binary bedtools
+wget https://github.com/arq5x/bedtools2/releases/download/v2.28.0/bedtools
 chmod a+x bedtools
 export PATH=/path/to/bedtools:$PATH  # can be written in '.bashrc'
 
