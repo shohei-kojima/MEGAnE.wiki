@@ -46,7 +46,7 @@ Prerequisites
 Prerequisite Python modules
 - biopython 1.74 or later
 - pysam 0.15.2 or later
-- pybedtools 0.8.0 or later
+- pybedtools 0.8.0 (0.9.0 is not compatible now)
 - matplotlib 3.1.1 or later
 - numpy 1.17.2 or later
 - scipy 1.3.1 or later
